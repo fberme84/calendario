@@ -875,7 +875,7 @@ function renderHome() {
               <div class="home-upcoming-main">
                 ${renderChampionshipLogosByIds(getRaceChampionshipIds(r), "sm")}
                 <div>
-                  <strong>${getRaceOrder(r) ? `${getRaceOrder(r)}º ` : ""}${escapeHtml(r.name)}</strong><br>
+                  <strong>${escapeHtml(r.name)}</strong><br>
                   <span class="small">${escapeHtml(r.location)} (${escapeHtml(r.province)})</span>
                 </div>
               </div>
