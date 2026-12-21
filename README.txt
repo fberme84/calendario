@@ -6,7 +6,7 @@ No necesita Node, npm ni compilación.
 ## Archivos
 - `index.html`
 - `styles.css`
-- `data.js`
+- `data.json`
 - `app.js`
 
 ## Cómo probarlo sin instalar nada más
@@ -33,6 +33,12 @@ caddy run
 ### 4) Abre:
 `http://localhost:8081`
 
+## Publicar automáticamente en GitHub Pages
+
+El workflow `.github/workflows/deploy-pages.yml` publica el sitio al hacer push a `main`.
+Para la primera publicación, abre **Settings → Pages** en GitHub y selecciona **GitHub Actions** como origen. Después, cada push a `main` iniciará el deploy automáticamente.
+La URL tendrá el formato `https://fberme84.github.io/calendario/`.
+
 ## Cómo actualizar carreras
 Edita el fichero `data.json` y añade o modifica objetos dentro de `championships` y `races`.
 
@@ -43,7 +49,7 @@ Edita el fichero `data.json` y añade o modifica objetos dentro de `championship
 
 Novedades v2:
 - Se muestra el número de orden de cada carrera dentro del campeonato.
-- Se añade soporte para enlace de clasificación con el campo resultUrl en data.js.
+- Se añade soporte para enlace de clasificación con el campo resultUrl en data.json.
 - La clasificación solo se muestra en carreras ya celebradas; si falta el enlace, aparece como Pendiente.
 
 
