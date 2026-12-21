@@ -34,7 +34,7 @@ caddy run
 `http://localhost:8081`
 
 ## Cómo actualizar carreras
-Edita el fichero `data.js` y añade o modifica objetos dentro de `championships` y `races`.
+Edita el fichero `data.json` y añade o modifica objetos dentro de `championships` y `races`.
 
 ## Notas
 - La navegación usa hash routes (`#/calendario`, `#/campeonatos`), así que no hace falta configuración especial de SPA.

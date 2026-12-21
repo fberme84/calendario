@@ -3627,6 +3627,18 @@
         "infantil_masculino": [],
         "infantil_femenino": []
       }
+    },
+    {
+      "id": "copa-madrid-xco-2027",
+      "name": "Copa Madrid XCO 2027",
+      "season": 2027,
+      "description": "Calendario de pruebas de XCO de la Copa Madrid 2027."
+    },
+    {
+      "id": "x-sauce-series-2027",
+      "name": "X-Sauce Series 2027",
+      "season": 2027,
+      "description": "Circuito X-Sauce Series 2027. Incluye las seis pruebas de Copa Madrid XCO y tres pruebas adicionales."
     }
   ],
   "races": [
@@ -31158,6 +31170,168 @@
       "documentsUrl": "",
       "notes": "Fecha y enlaces pendientes.",
       "resultUrl": ""
+    },
+    {
+      "id": "colmenar-viejo-xco-2027",
+      "championshipIds": [
+        "copa-madrid-xco-2027",
+        "x-sauce-series-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Colmenar Viejo · Escuelas + XCO",
+      "date": "2027-03-06",
+      "location": "Colmenar Viejo",
+      "province": "Madrid",
+      "organizer": "",
+      "registrationUrl": "",
+      "technicalGuideUrl": "",
+      "documentsUrl": "",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación.",
+      "resultUrl": "",
+      "endDate": "2027-03-07"
+    },
+    {
+      "id": "alpedrete-xco-2027",
+      "championshipIds": [
+        "copa-madrid-xco-2027",
+        "x-sauce-series-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Alpedrete · Escuelas + XCO",
+      "date": "2027-04-10",
+      "location": "Alpedrete",
+      "province": "Madrid",
+      "organizer": "",
+      "registrationUrl": "",
+      "technicalGuideUrl": "",
+      "documentsUrl": "",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación.",
+      "resultUrl": ""
+    },
+    {
+      "id": "meco-xco-2027",
+      "championshipIds": [
+        "copa-madrid-xco-2027",
+        "x-sauce-series-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Meco · Escuelas + XCO",
+      "date": "2027-04-18",
+      "location": "Meco",
+      "province": "Madrid",
+      "organizer": "",
+      "registrationUrl": "",
+      "technicalGuideUrl": "",
+      "documentsUrl": "",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación.",
+      "resultUrl": ""
+    },
+    {
+      "id": "ciempozuelos-xco-2027",
+      "championshipIds": [
+        "copa-madrid-xco-2027",
+        "x-sauce-series-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Ciempozuelos · Escuelas + XCO",
+      "date": "2027-04-25",
+      "location": "Ciempozuelos",
+      "province": "Madrid",
+      "organizer": "",
+      "registrationUrl": "",
+      "technicalGuideUrl": "",
+      "documentsUrl": "",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación.",
+      "resultUrl": ""
+    },
+    {
+      "id": "arroyomolinos-xco-2027",
+      "championshipIds": [
+        "copa-madrid-xco-2027",
+        "x-sauce-series-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Arroyomolinos · Escuelas + XCO",
+      "date": "2027-05-22",
+      "location": "Arroyomolinos",
+      "province": "Madrid",
+      "organizer": "",
+      "registrationUrl": "",
+      "technicalGuideUrl": "",
+      "documentsUrl": "",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación.",
+      "resultUrl": ""
+    },
+    {
+      "id": "paracuellos-xco-2027",
+      "championshipIds": [
+        "copa-madrid-xco-2027",
+        "x-sauce-series-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Paracuellos · Escuelas + XCO",
+      "date": "2027-06-13",
+      "location": "Paracuellos",
+      "province": "Madrid",
+      "organizer": "",
+      "registrationUrl": "",
+      "technicalGuideUrl": "",
+      "documentsUrl": "",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación.",
+      "resultUrl": ""
+    },
+    {
+      "id": "illescas-xsauce-2027",
+      "championshipIds": [
+        "x-sauce-series-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Illescas · Escuelas + XCO",
+      "date": "2027-02-07",
+      "location": "Illescas",
+      "province": "Toledo",
+      "organizer": "",
+      "registrationUrl": "",
+      "technicalGuideUrl": "",
+      "documentsUrl": "",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación.",
+      "resultUrl": ""
+    },
+    {
+      "id": "candeleda-xsauce-2027",
+      "championshipIds": [
+        "x-sauce-series-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Candeleda · Escuelas + XCO",
+      "date": "2027-03-13",
+      "location": "Candeleda",
+      "province": "Ávila",
+      "organizer": "",
+      "registrationUrl": "",
+      "technicalGuideUrl": "",
+      "documentsUrl": "",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación.",
+      "resultUrl": "",
+      "endDate": "2027-03-14"
+    },
+    {
+      "id": "canredondo-xsauce-2027",
+      "championshipIds": [
+        "x-sauce-series-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Canredondo · Escuelas + XCO",
+      "date": "2027-06-05",
+      "location": "Canredondo",
+      "province": "Guadalajara",
+      "organizer": "",
+      "registrationUrl": "",
+      "technicalGuideUrl": "",
+      "documentsUrl": "",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación.",
+      "resultUrl": "",
+      "endDate": "2027-06-06"
     }
   ],
   "lastUpdatedUtc": "2026-12-20T10:46:30.585539+00:00",

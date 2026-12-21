@@ -13,10 +13,11 @@ let races = [];
 
 const APP_NAME = "Calendario Escuela CC Mejorada";
 let currentCalendarMonth = "";
+let currentCalendarYear = "";
 let lastUpdatedUtc = "";
 let ccMejoradaRidersByCategory = {};
 let dataLoaded = false;
-const APP_VERSION = window.APP_VERSION || "20260324-3";
+const APP_VERSION = window.APP_VERSION || "20261221-xco27";
 
 const monthNames = [
   "Todos", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
@@ -29,6 +30,22 @@ function getCurrentMonthValue() {
   return String(new Date().getMonth() + 1);
 }
 
+function getCurrentChampionshipSeason() {
+  return championships.reduce((latest, champ) => Math.max(latest, Number(champ.season) || 0), 0);
+}
+
+function getCurrentSeasonChampionships() {
+  const season = getCurrentChampionshipSeason();
+  return [...championships].filter(champ => Number(champ.season) === season);
+}
+
+function getArchivedChampionships() {
+  const season = getCurrentChampionshipSeason();
+  return [...championships]
+    .filter(champ => Number(champ.season) < season)
+    .sort((a, b) => b.season - a.season || a.name.localeCompare(b.name, "es"));
+}
+
 async function loadData() {
   const response = await fetch(withAppVersion("./data.json"), { cache: "no-store" });
   if (!response.ok) {
@@ -39,8 +56,15 @@ async function loadData() {
   races = Array.isArray(data.races) ? data.races : [];
   ccMejoradaRidersByCategory = data.ccMejoradaRidersByCategory || {};
   lastUpdatedUtc = data.lastUpdatedUtc || "";
-  if (!currentCalendarMonth) {
-    currentCalendarMonth = getCurrentMonthValue();
+  if (!currentCalendarYear || !currentCalendarMonth) {
+    const activeSeason = getCurrentChampionshipSeason();
+    const seasonRaces = sortRaces(getSchoolRaces().filter(race =>
+      getRaceChampionshipIds(race).some(id => Number(getChampionshipById(id)?.season) === activeSeason)
+    ));
+    const next = seasonRaces.find(race => parseDate(race.date) >= getToday()) || seasonRaces[0] || getNextRace();
+    const nextDate = next ? parseDate(next.date) : new Date();
+    currentCalendarYear = String(activeSeason || nextDate.getFullYear());
+    currentCalendarMonth = String(nextDate.getMonth() + 1);
   }
   dataLoaded = true;
 }
@@ -213,6 +237,11 @@ function formatDate(dateString) {
   }).format(date);
 }
 
+function formatRaceDate(race) {
+  const start = formatDate(race.date);
+  return race.endDate ? `${start} – ${formatDate(race.endDate)}` : start;
+}
+
 
 
 function formatLastUpdated(dateString) {
@@ -334,14 +363,19 @@ function shouldShowResults(race) {
 }
 
 function getNextRace() {
-  return sortRaces(getSchoolRaces()).find(r => {
+  const activeSeason = getCurrentChampionshipSeason();
+  const activeSeasonRaces = getSchoolRaces().filter(race =>
+    getRaceChampionshipIds(race).some(id => Number(getChampionshipById(id)?.season) === activeSeason)
+  );
+  return sortRaces(activeSeasonRaces.length ? activeSeasonRaces : getSchoolRaces()).find(r => {
     const d = parseDate(r.date);
     return d && d >= getToday();
   }) || null;
 }
 
 function countUpcoming() {
-  return getSchoolRaces().filter(r => {
+  const activeSeason = getCurrentChampionshipSeason();
+  return getSchoolRaces().filter(r => getRaceChampionshipIds(r).some(id => Number(getChampionshipById(id)?.season) === activeSeason)).filter(r => {
     const d = parseDate(r.date);
     return d && d >= getToday();
   }).length;
@@ -352,8 +386,8 @@ function countPastWithResults() {
 }
 
 function getChampionshipColorClass(id) {
-  if (id === "x-sauce-series-2026") return "champ-xsauce";
-  if (id === "copa-madrid-escuelas-2026") return "champ-madrid";
+  if (id === "x-sauce-series-2026" || id === "x-sauce-series-2027") return "champ-xsauce";
+  if (id === "copa-madrid-escuelas-2026" || id === "copa-madrid-xco-2027") return "champ-madrid";
   if (id === "clm-xco-2026") return "champ-clm";
   if (id === "mtb-escolar-guadalajara-2026") return "champ-guadalajara";
   if (id === "mtb-racing-cup-2026") return "champ-racingcup";
@@ -364,8 +398,8 @@ function getChampionshipColorClass(id) {
 
 
 function getChampionshipLogoPath(id) {
-  if (id === "x-sauce-series-2026") return withAppVersion("img/logo_xsauce.png");
-  if (id === "copa-madrid-escuelas-2026") return withAppVersion("img/logo_madrid.png");
+  if (id === "x-sauce-series-2026" || id === "x-sauce-series-2027") return withAppVersion("img/logo_xsauce.png");
+  if (id === "copa-madrid-escuelas-2026" || id === "copa-madrid-xco-2027") return withAppVersion("img/logo_madrid.png");
   if (id === "clm-xco-2026") return withAppVersion("img/logo_clm.png");
   if (id === "mtb-escolar-guadalajara-2026") return withAppVersion("img/logo_guada.png");
   if (id === "mtb-racing-cup-2026") return withAppVersion("img/logo_mtb_racing_cup.png");
@@ -373,8 +407,8 @@ function getChampionshipLogoPath(id) {
 }
 
 function getChampionshipTitleColorClass(id) {
-  if (id === "x-sauce-series-2026") return "title-xsauce";
-  if (id === "copa-madrid-escuelas-2026") return "title-madrid";
+  if (id === "x-sauce-series-2026" || id === "x-sauce-series-2027") return "title-xsauce";
+  if (id === "copa-madrid-escuelas-2026" || id === "copa-madrid-xco-2027") return "title-madrid";
   if (id === "clm-xco-2026") return "title-clm";
   if (id === "mtb-escolar-guadalajara-2026") return "title-guadalajara";
   if (id === "mtb-racing-cup-2026") return "title-racingcup";
@@ -407,8 +441,8 @@ function renderChampionshipLogosForRace(race, size = "sm") {
 function getRaceCardClass(race, contextChampionshipId = null) {
   const ids = contextChampionshipId ? [contextChampionshipId] : getRaceChampionshipIds(race);
   if (ids.length > 1) return "champ-multi";
-  if (ids[0] === "x-sauce-series-2026") return "champ-single-xsauce";
-  if (ids[0] === "copa-madrid-escuelas-2026") return "champ-single-madrid";
+  if (ids[0] === "x-sauce-series-2026" || ids[0] === "x-sauce-series-2027") return "champ-single-xsauce";
+  if (ids[0] === "copa-madrid-escuelas-2026" || ids[0] === "copa-madrid-xco-2027") return "champ-single-madrid";
   if (ids[0] === "clm-xco-2026") return "champ-single-clm";
   if (ids[0] === "mtb-escolar-guadalajara-2026") return "champ-single-guadalajara";
   if (ids[0] === "mtb-racing-cup-2026") return "champ-single-racingcup";
@@ -559,7 +593,7 @@ function renderRaceCard(race, compact = false, contextChampionshipId = null) {
               <h3>${renderOrderPrefix(order)}${escapeHtml(race.name)}</h3>
               ${renderChampionshipLogosByIds(displayIds, "sm")}
             </div>
-            <p class="race-summary-date">${escapeHtml(formatDate(race.date))}</p>
+            <p class="race-summary-date">${escapeHtml(formatRaceDate(race))}</p>
           </div>
           <div class="race-summary-toggle" aria-hidden="true">+</div>
         </summary>
@@ -593,12 +627,14 @@ function renderRaceCard(race, compact = false, contextChampionshipId = null) {
 
 
 
-function getFutureMonthsSummary(champValue = "", currentMonthValue = "", textValue = "") {
+function getFutureMonthsSummary(champValue = "", currentMonthValue = "", textValue = "", yearValue = "") {
   const currentMonth = Number(currentMonthValue || 0);
+  const currentYear = Number(yearValue || currentCalendarYear || new Date().getFullYear());
   const monthCounts = {};
   sortRaces(getSchoolRaces()).forEach(race => {
     const date = parseDate(race.date);
     if (!date) return;
+    if (date.getFullYear() !== currentYear) return;
     const month = date.getMonth() + 1;
     const textBlob = `${race.name} ${race.location} ${race.province}`.toLowerCase();
     if (champValue && !raceBelongsToChampionship(race, champValue)) return;
@@ -637,11 +673,12 @@ function jumpToMonth(month) {
 }
 window.jumpToMonth = jumpToMonth;
 
-function getFilteredSchoolRaces(champValue = "", monthValue = "", textValue = "") {
+function getFilteredSchoolRaces(champValue = "", monthValue = "", textValue = "", yearValue = "") {
   return sortRaces(getSchoolRaces()).filter(race => {
     const date = parseDate(race.date);
     const textBlob = `${race.name} ${race.location} ${race.province}`.toLowerCase();
     if (champValue && !raceBelongsToChampionship(race, champValue)) return false;
+    if (yearValue && (!date || date.getFullYear() !== Number(yearValue))) return false;
     if (monthValue) {
       if (!date || date.getMonth() + 1 !== Number(monthValue)) return false;
     }
@@ -659,10 +696,10 @@ function renderMonthlyGrid(racesForView, monthValue = "") {
 
   let focusDate;
   if (monthValue) {
-    const year = parseDate(datedRaces[0].date)?.getFullYear() || 2026;
+    const year = Number(currentCalendarYear || parseDate(datedRaces[0].date)?.getFullYear() || new Date().getFullYear());
     focusDate = new Date(year, Number(monthValue) - 1, 1);
   } else if (currentCalendarMonth) {
-    const year = parseDate(datedRaces[0].date)?.getFullYear() || 2026;
+    const year = Number(currentCalendarYear || parseDate(datedRaces[0].date)?.getFullYear() || new Date().getFullYear());
     focusDate = new Date(year, Number(currentCalendarMonth) - 1, 1);
   } else {
     focusDate = parseDate(datedRaces[0].date);
@@ -679,12 +716,14 @@ function renderMonthlyGrid(racesForView, monthValue = "") {
 
   const racesByDay = {};
   racesForView.forEach(race => {
-    const d = parseDate(race.date);
-    if (!d) return;
-    if (d.getFullYear() === year && d.getMonth() === month) {
+    const start = parseDate(race.date);
+    if (!start) return;
+    const end = parseDate(race.endDate) || start;
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      if (d.getFullYear() !== year || d.getMonth() !== month) continue;
       const day = d.getDate();
       if (!racesByDay[day]) racesByDay[day] = [];
-      racesByDay[day].push(race);
+      if (!racesByDay[day].some(item => item.id === race.id)) racesByDay[day].push(race);
     }
   });
 
@@ -747,7 +786,11 @@ function changeCalendarMonth(step) {
 
 function renderHome() {
   const nextRace = getNextRace();
-  const upcomingRaces = sortRaces(getSchoolRaces()).filter(r => {
+  const activeSeason = getCurrentChampionshipSeason();
+  const activeSeasonRaces = getSchoolRaces().filter(race =>
+    getRaceChampionshipIds(race).some(id => Number(getChampionshipById(id)?.season) === activeSeason)
+  );
+  const upcomingRaces = sortRaces(activeSeasonRaces).filter(r => {
     const d = parseDate(r.date);
     return d && d >= getToday();
   }).slice(0, 4);
@@ -789,7 +832,7 @@ function renderHome() {
         <section class="card home-summary-card">
           <div class="home-section-head compact-head">
             <div>
-              <h2 class="section-title">Resumen 2026</h2>
+              <h2 class="section-title">Temporada ${getCurrentChampionshipSeason()}</h2>
               <p class="section-subtitle">Vista rápida del calendario de escuelas.</p>
             </div>
           </div>
@@ -808,7 +851,7 @@ function renderHome() {
             </div>
           </div>
           <div class="home-champ-links">
-            ${championships.map(champ => `
+            ${getCurrentSeasonChampionships().map(champ => `
               <a class="home-champ-link ${getChampionshipColorClass(champ.id)}" href="#/campeonato/${champ.id}" title="${escapeHtml(champ.name)}">
                 ${renderChampionshipLogosByIds([champ.id], "sm")}
                 <span>${escapeHtml(champ.name)}</span>
@@ -837,7 +880,7 @@ function renderHome() {
                 </div>
               </div>
               <div class="home-upcoming-side">
-                <div class="home-upcoming-date">${escapeHtml(formatDate(r.date))}</div>
+                <div class="home-upcoming-date">${escapeHtml(formatRaceDate(r))}</div>
                 <a class="small home-upcoming-link" href="#/carrera/${r.id}">Ver detalle</a>
               </div>
             </li>
@@ -850,6 +893,9 @@ function renderHome() {
 
 function renderCalendar() {
   const selectedMonth = currentCalendarMonth || getCurrentMonthValue();
+  const selectedYear = currentCalendarYear || String(new Date().getFullYear());
+  const years = [...new Set(races.map(r => parseDate(r.date)?.getFullYear()).filter(Boolean))].sort((a, b) => b - a);
+  const yearOptions = years.map(year => `<option value="${year}"${String(year) === selectedYear ? " selected" : ""}>${year}</option>`).join("");
   const monthOptions = monthNames.map((m, i) => {
     const value = i === 0 ? "" : String(i);
     const selected = value === selectedMonth ? " selected" : "";
@@ -859,12 +905,13 @@ function renderCalendar() {
     <section class="page">
       <div class="card">
         <h2 class="section-title">Calendario de la escuela</h2>
-        <p class="section-subtitle">Filtra por campeonato, mes o texto.</p>
+        <p class="section-subtitle">Filtra por campeonato, temporada, mes o texto.</p>
         <div class="filters school-filters" style="margin-top:16px">
           <select id="filterChampionship">
             <option value="">Todos los campeonatos</option>
             ${championships.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("")}
           </select>
+          <select id="filterYear" aria-label="Temporada">${yearOptions}</select>
           <select id="filterMonth">${monthOptions}</select>
           <input id="filterText" type="text" placeholder="Buscar por carrera, ciudad o provincia" />
         </div>
@@ -881,20 +928,23 @@ function applyCalendarFilters() {
   const monthSelect = document.getElementById("filterMonth");
   const rawMonthValue = monthSelect ? monthSelect.value : "";
   const effectiveMonthValue = rawMonthValue || currentCalendarMonth || getCurrentMonthValue();
+  const yearSelect = document.getElementById("filterYear");
+  const effectiveYearValue = yearSelect ? yearSelect.value : (currentCalendarYear || String(new Date().getFullYear()));
   currentCalendarMonth = effectiveMonthValue;
+  currentCalendarYear = effectiveYearValue;
   if (monthSelect && monthSelect.value !== effectiveMonthValue) {
     monthSelect.value = effectiveMonthValue;
   }
   const textValue = document.getElementById("filterText").value.trim().toLowerCase();
 
-  const filtered = getFilteredSchoolRaces(champValue, effectiveMonthValue, textValue);
+  const filtered = getFilteredSchoolRaces(champValue, effectiveMonthValue, textValue, effectiveYearValue);
 
   const monthly = document.getElementById("calendarMonthly");
-  monthly.innerHTML = renderMonthlyGrid(filtered, effectiveMonthValue);
+  monthly.innerHTML = renderMonthlyGrid(filtered, effectiveMonthValue, effectiveYearValue);
 
   const futureHint = document.getElementById("calendarFutureHint");
   if (futureHint) {
-    futureHint.innerHTML = renderFutureMonthsHint(getFutureMonthsSummary(champValue, effectiveMonthValue, textValue));
+    futureHint.innerHTML = renderFutureMonthsHint(getFutureMonthsSummary(champValue, effectiveMonthValue, textValue, effectiveYearValue));
   }
 
   const container = document.getElementById("calendarResults");
@@ -904,7 +954,7 @@ function applyCalendarFilters() {
 }
 
 function renderChampionships() {
-  const html = championships.map(champ => {
+  const html = getCurrentSeasonChampionships().map(champ => {
     const champRaces = sortRaces(getSchoolRaces().filter(r => raceBelongsToChampionship(r, champ.id)));
     const next = champRaces.find(r => {
       const d = parseDate(r.date);
@@ -936,7 +986,16 @@ function renderChampionships() {
     `;
   }).join("");
 
-  return `<section class="page"><div class="champ-grid">${html}</div></section>`;
+  const archived = getArchivedChampionships();
+  const archiveHtml = archived.length ? `
+    <details class="championship-archive">
+      <summary><span>Temporadas anteriores</span><small>${archived.length} campeonatos · resultados y detalles disponibles</small></summary>
+      <div class="archive-champ-list">${archived.map(champ => {
+        const count = getSchoolRaces().filter(r => raceBelongsToChampionship(r, champ.id)).length;
+        return `<a class="archive-champ-item" href="#/campeonato/${champ.id}">${renderChampionshipLogosByIds([champ.id], "sm")}<span><strong>${escapeHtml(champ.name)}</strong><small>${count} pruebas · Temporada ${champ.season}</small></span><b>Ver ›</b></a>`;
+      }).join("")}</div>
+    </details>` : "";
+  return `<section class="page"><div class="champ-grid">${html}</div>${archiveHtml}</section>`;
 }
 
 function renderChampionshipDetail(championshipId) {
@@ -1067,7 +1126,7 @@ function renderRaceDetail(raceId) {
           </div>
           <div class="info-box">
             <span class="info-label">Fecha</span>
-            <strong>${escapeHtml(formatDate(race.date))}</strong>
+            <strong>${escapeHtml(formatRaceDate(race))}</strong>
           </div>
           <div class="info-box">
             <span class="info-label">Cuenta atrás</span>
@@ -1150,6 +1209,7 @@ function render() {
 
   if (hash === "#/calendario") {
     document.getElementById("filterChampionship").addEventListener("change", applyCalendarFilters);
+    document.getElementById("filterYear").addEventListener("change", applyCalendarFilters);
     document.getElementById("filterMonth").addEventListener("change", applyCalendarFilters);
     document.getElementById("filterText").addEventListener("input", applyCalendarFilters);
     applyCalendarFilters();
