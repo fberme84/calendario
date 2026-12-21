@@ -31332,6 +31332,24 @@
       "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación.",
       "resultUrl": "",
       "endDate": "2027-06-06"
+    },
+    {
+      "id": "miraflores-sierra-xco-2027",
+      "championshipIds": [
+        "copa-madrid-xco-2027",
+        "x-sauce-series-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Miraflores de la Sierra · Escuelas + XCO",
+      "date": "2027-03-20",
+      "location": "Miraflores de la Sierra",
+      "province": "Madrid",
+      "organizer": "",
+      "registrationUrl": "",
+      "technicalGuideUrl": "",
+      "documentsUrl": "",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación.",
+      "resultUrl": ""
     }
   ],
   "lastUpdatedUtc": "2026-12-20T10:46:30.585539+00:00",
