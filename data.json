@@ -3632,13 +3632,33 @@
       "id": "copa-madrid-xco-2027",
       "name": "Copa Madrid XCO 2027",
       "season": 2027,
-      "description": "Calendario de pruebas de XCO de la Copa Madrid 2027."
+      "description": "Calendario de pruebas de XCO de la Copa Madrid 2027.",
+      "generalStandingsByCategory": {
+        "promesa_masculino": [],
+        "promesa_femenino": [],
+        "principiante_masculino": [],
+        "principiante_femenino": [],
+        "alevin_masculino": [],
+        "alevin_femenino": [],
+        "infantil_masculino": [],
+        "infantil_femenino": []
+      }
     },
     {
       "id": "x-sauce-series-2027",
       "name": "X-Sauce Series 2027",
       "season": 2027,
-      "description": "Circuito X-Sauce Series 2027. Incluye las seis pruebas de Copa Madrid XCO y tres pruebas adicionales."
+      "description": "Circuito X-Sauce Series 2027. Incluye las seis pruebas de Copa Madrid XCO y tres pruebas adicionales.",
+      "generalStandingsByCategory": {
+        "promesa_masculino": [],
+        "promesa_femenino": [],
+        "principiante_masculino": [],
+        "principiante_femenino": [],
+        "alevin_masculino": [],
+        "alevin_femenino": [],
+        "infantil_masculino": [],
+        "infantil_femenino": []
+      }
     }
   ],
   "races": [
@@ -31352,7 +31372,7 @@
       "resultUrl": ""
     }
   ],
-  "lastUpdatedUtc": "2026-12-20T10:46:30.585539+00:00",
+  "lastUpdatedUtc": "2026-12-21T12:47:22.199116+00:00",
   "ccMejoradaRidersByCategory": {
     "promesa_masculino": [
       "SAMUEL CANUELO VAZQUEZ"
