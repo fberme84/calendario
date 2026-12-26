@@ -17,7 +17,7 @@ let currentCalendarYear = "";
 let lastUpdatedUtc = "";
 let ccMejoradaRidersByCategory = {};
 let dataLoaded = false;
-const APP_VERSION = window.APP_VERSION || "20261221-xco27";
+const APP_VERSION = window.APP_VERSION || "20261226-guadalajara";
 
 const monthNames = [
   "Todos", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
@@ -386,6 +386,7 @@ function countPastWithResults() {
 }
 
 function getChampionshipColorClass(id) {
+  if (id === "mtb-diputacion-guadalajara-2027") return "champ-guadalajara-2027";
   if (id === "x-sauce-series-2026" || id === "x-sauce-series-2027") return "champ-xsauce";
   if (id === "copa-madrid-escuelas-2026" || id === "copa-madrid-xco-2027") return "champ-madrid";
   if (id === "clm-xco-2026") return "champ-clm";
@@ -398,6 +399,7 @@ function getChampionshipColorClass(id) {
 
 
 function getChampionshipLogoPath(id) {
+  if (id === "mtb-diputacion-guadalajara-2027") return withAppVersion("img/logo_mtb_guadalajara_2027.svg");
   if (id === "x-sauce-series-2026" || id === "x-sauce-series-2027") return withAppVersion("img/logo_xsauce.png");
   if (id === "copa-madrid-escuelas-2026" || id === "copa-madrid-xco-2027") return withAppVersion("img/logo_madrid.png");
   if (id === "clm-xco-2026") return withAppVersion("img/logo_clm.png");
@@ -407,6 +409,7 @@ function getChampionshipLogoPath(id) {
 }
 
 function getChampionshipTitleColorClass(id) {
+  if (id === "mtb-diputacion-guadalajara-2027") return "title-guadalajara-2027";
   if (id === "x-sauce-series-2026" || id === "x-sauce-series-2027") return "title-xsauce";
   if (id === "copa-madrid-escuelas-2026" || id === "copa-madrid-xco-2027") return "title-madrid";
   if (id === "clm-xco-2026") return "title-clm";
@@ -448,6 +451,7 @@ function getRaceCardClass(race, contextChampionshipId = null) {
   if (ids[0] === "mtb-racing-cup-2026") return "champ-single-racingcup";
   if (ids[0] === "copa-madrid-cx-2026") return "champ-single-cx-madrid";
   if (ids[0] === "cx-racing-cup-2026") return "champ-single-cx-racing";
+  if (ids[0] === "mtb-diputacion-guadalajara-2027") return "champ-single-guadalajara-2027";
   return "";
 }
 

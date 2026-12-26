@@ -2021,6 +2021,29 @@ button {
   border-color:#ffc27a;
   color:#9a4b00;
 }
+
+/* Circuito MTB Diputación de Guadalajara 2027 */
+.champ-guadalajara-2027 { background:#ff8a00; color:#382000; }
+.championship-card.champ-guadalajara-2027 {
+  background:#fff6ea;
+  border-color:#ffc27a;
+}
+.championship-card.champ-guadalajara-2027 h2,
+.championship-detail-head .title-guadalajara-2027 { color:#9a4b00; }
+.race-card.champ-single-guadalajara-2027 {
+  background:linear-gradient(135deg, rgba(255,138,0,0.18), rgba(255,255,255,0.96));
+  border-color:rgba(255,138,0,0.48);
+  border-top:4px solid #ff8a00;
+}
+.calendar-event.champ-single-guadalajara-2027 {
+  background:#fff1dc;
+  border-left:4px solid #ff8a00;
+}
+.home-champ-link.champ-guadalajara-2027 {
+  background:#fff4e5;
+  border-color:#ffc27a;
+  color:#9a4b00;
+}
 .championship-archive,
 .home-archive-links {
   margin-top: 20px;
