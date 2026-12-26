@@ -3659,6 +3659,12 @@
         "infantil_masculino": [],
         "infantil_femenino": []
       }
+    },
+    {
+      "id": "mtb-diputacion-guadalajara-2027",
+      "name": "Circuito MTB Diputación de Guadalajara 2027",
+      "season": 2027,
+      "description": "Circuito MTB Diputación de Guadalajara 2027."
     }
   ],
   "races": [
@@ -31370,6 +31376,110 @@
       "documentsUrl": "",
       "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación.",
       "resultUrl": ""
+    },
+    {
+      "id": "valdesaz-mtb-diputacion-2027",
+      "championshipIds": [
+        "mtb-diputacion-guadalajara-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Valdesaz · Escuelas + MTB",
+      "date": "2027-03-07",
+      "location": "Valdesaz",
+      "province": "Guadalajara",
+      "organizer": "Diputación de Guadalajara",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación."
+    },
+    {
+      "id": "mondejar-mtb-diputacion-2027",
+      "championshipIds": [
+        "mtb-diputacion-guadalajara-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Mondéjar · Escuelas + MTB",
+      "date": "2027-03-14",
+      "location": "Mondéjar",
+      "province": "Guadalajara",
+      "organizer": "Diputación de Guadalajara",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación."
+    },
+    {
+      "id": "atienza-mtb-diputacion-2027",
+      "championshipIds": [
+        "mtb-diputacion-guadalajara-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Atienza · Escuelas + MTB",
+      "date": "2027-04-11",
+      "location": "Atienza",
+      "province": "Guadalajara",
+      "organizer": "Diputación de Guadalajara",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación."
+    },
+    {
+      "id": "cifuentes-mtb-diputacion-2027",
+      "championshipIds": [
+        "mtb-diputacion-guadalajara-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Cifuentes · Escuelas + MTB",
+      "date": "2027-04-25",
+      "location": "Cifuentes",
+      "province": "Guadalajara",
+      "organizer": "Diputación de Guadalajara",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación."
+    },
+    {
+      "id": "las-inviernas-mtb-diputacion-2027",
+      "championshipIds": [
+        "mtb-diputacion-guadalajara-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Las Inviernas · Escuelas + MTB",
+      "date": "2027-05-09",
+      "location": "Las Inviernas",
+      "province": "Guadalajara",
+      "organizer": "Diputación de Guadalajara",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación."
+    },
+    {
+      "id": "pastrana-mtb-diputacion-2027",
+      "championshipIds": [
+        "mtb-diputacion-guadalajara-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Pastrana · Escuelas + MTB",
+      "date": "2027-05-16",
+      "location": "Pastrana",
+      "province": "Guadalajara",
+      "organizer": "Diputación de Guadalajara",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación."
+    },
+    {
+      "id": "siguenza-mtb-diputacion-2027",
+      "championshipIds": [
+        "mtb-diputacion-guadalajara-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Sigüenza · Escuelas + MTB",
+      "date": "2027-06-06",
+      "location": "Sigüenza",
+      "province": "Guadalajara",
+      "organizer": "Diputación de Guadalajara",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación."
+    },
+    {
+      "id": "aunon-mtb-diputacion-2027",
+      "championshipIds": [
+        "mtb-diputacion-guadalajara-2027"
+      ],
+      "categoryType": "mixta",
+      "name": "Auñón · Escuelas + MTB",
+      "date": "2027-06-20",
+      "location": "Auñón",
+      "province": "Guadalajara",
+      "organizer": "Diputación de Guadalajara",
+      "notes": "Fecha facilitada para el calendario 2027. Inscripción, guía técnica y clasificación pendientes de publicación."
     }
   ],
   "lastUpdatedUtc": "2026-12-26T11:38:16.597929+00:00",
